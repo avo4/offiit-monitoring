@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FIT-DICH Monitoring-App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --fg: #f4f6f8;
+      --muted: #9aa3ad;
+      --accent: #ff3b5c;
+      --card: #15161a;
+      --ring: rgba(255, 59, 92, .25);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f7f8fa; --fg:#0d1117; --muted:#5b6570; --card:#ffffff; --ring:rgba(255,59,92,.18); }
+    }
+    * { box-sizing: border-box }
+    html,body { height:100%; margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+    body { background: var(--bg); color: var(--fg); display:grid; place-items:center; padding: 24px; }
+    .card {
+      width:min(520px, 92vw);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.04) inset;
+    }
+    h1 { margin:0 0 6px; font-size: clamp(22px, 4vw, 28px); }
+    .subtitle { margin:0 0 18px; color: var(--muted); font-size: 14px; }
+    .row {
+      display:flex; align-items:center; gap:14px;
+      padding:14px; border-radius:14px;
+      transition: background-color 0.5s ease;
+    }
+    .heart {
+      width:44px; height:44px; flex:0 0 auto;
+      filter: drop-shadow(0 2px 8px var(--ring));
+      transform-origin:center;
+      animation: beat 1.1s ease-in-out infinite;
+    }
+    @keyframes beat {
+      0%,100% { transform:scale(1); }
+      25% { transform:scale(1.12); }
+      50% { transform:scale(1.04); }
+      75% { transform:scale(1.12); }
+    }
+    .value { display:flex; align-items:baseline; gap:10px; font-variant-numeric:tabular-nums; }
+    .bpm { font-size:clamp(28px,6vw,40px); font-weight:700; letter-spacing:.5px; }
+    .unit { color:var(--muted); font-size:14px; letter-spacing:.6px; text-transform:uppercase; }
+    .foot { margin-top:16px; font-size:12px; color:var(--muted); }
+    .dot {
+      width:8px; height:8px; border-radius:50%; background: var(--accent);
+      display:inline-block; margin-right:6px;
+      box-shadow: 0 0 0 0 var(--ring); animation: pulse 2.2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow:0 0 0 0 var(--ring) }
+      100% { box-shadow:0 0 0 18px transparent }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="FIT-DICH demo">
+    <h1>FIT-DICH App</h1>
+    <p class="subtitle">Monitor your health</p>
+
+    <section id="pulseBox" class="row" aria-live="polite">
+      <!-- Heart SVG -->
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" style="color: var(--accent)"
+          d="M12.1 21.35l-1.1-1.02C5.14 14.88 2 11.97 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18 4 20 6 20 8.5c0 3.47-3.14 6.38-8.01 11.83l-.89 1.02z"/>
+      </svg>
+
+      <!-- Number next to the heart -->
+      <div class="value">
+        <span id="bpm" class="bpm">72</span>
+        <span class="unit">bpm</span>
+      </div>
+    </section>
+
+    <p class="foot"><span class="dot"></span>Demo data — not medical advice.</p>
+  </main>
+
+  <script>
+    const bpmEl = document.getElementById('bpm');
+    const pulseBox = document.getElementById('pulseBox');
+    let base = 72, t = 0;
+
+    function updatePulse() {
+      const delta = Math.round(Math.sin(t) * 6 + (Math.random()*2-1));
+      const val = Math.max(50, base + delta);
+      bpmEl.textContent = val;
+      console.log(val);
+      // Cambiar color de fondo según rango
+      if (val < 60) {
+        pulseBox.style.backgroundColor = "rgba(0, 200, 83, 0.25)"; // verde
+        console.log("bajo");
+      } else if (val > 80) {
+        pulseBox.style.backgroundColor = "rgba(255, 68, 68, 0.25)"; // rojo
+      } else if (val > 70) {
+        pulseBox.style.backgroundColor = "rgba(255, 213, 79, 0.25)"; // amarillo
+      } else {
+        pulseBox.style.backgroundColor = "rgba(255,255,255,0.05)"; // neutro
+      }
+      t += 0.18;
+    }
+
+    setInterval(updatePulse, 900);
+  </script>
+</body>
+</html>
