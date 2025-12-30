@@ -63,7 +63,7 @@
 <body>
   <main class="card" role="main" aria-label="FIT-DICH demo">
     <h1>FIT-DICH App</h1>
-    <p class="subtitle">Monitor your health</p>
+    <p class="subtitle">Monitor your pulse during and after training</p>
 
     <section id="pulseBox" class="row" aria-live="polite">
       <!-- Heart SVG -->
@@ -88,7 +88,7 @@
     let base = 72, t = 0;
 
     function updatePulse() {
-      const delta = Math.round(Math.sin(t) * 6 + (Math.random()*2-1));
+      const delta = Math.round(Math.sin(t) * 6 + (Math.random()*3-1));
       const val = Math.max(50, base + delta);
       bpmEl.textContent = val;
       console.log(val);
